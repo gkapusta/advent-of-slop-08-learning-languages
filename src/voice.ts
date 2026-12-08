@@ -5,9 +5,22 @@ let ac: AudioContext | null = null;
 
 const synth: SpeechSynthesis | null = 'speechSynthesis' in window ? window.speechSynthesis : null;
 
+// A device can have several Swedish voices of very different quality. Take the best one.
+function quality(v: SpeechSynthesisVoice): number {
+  const n = v.name.toLowerCase();
+  let q = 0;
+  if (n.includes('premium')) q += 40;
+  else if (n.includes('enhanced')) q += 30;
+  if (/natural|neural|online|siri|google/.test(n)) q += 20;
+  // The robotic novelty voices that macOS and iOS list for every language.
+  if (/^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/.test(n)) q -= 30;
+  return q;
+}
+
 function findVoice(): void {
   if (synth === null) return;
-  voice = synth.getVoices().find((v) => v.lang.toLowerCase().startsWith('sv')) ?? null;
+  const swedish = synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith('sv'));
+  voice = swedish.sort((a, b) => quality(b) - quality(a))[0] ?? null;
 }
 
 findVoice();

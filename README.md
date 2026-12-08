@@ -32,8 +32,9 @@ never written in a row (`glass` + `senapssill` = `glassenapssill`).
 ## Sources
 
 No external data, pictures, sounds or fonts. The drawings are code on a canvas. The voice is the Swedish
-text-to-speech voice of the browser, if the device has one. Without one the page is silent apart from a few
-synthesised kitchen sounds.
+text-to-speech voice of the browser, if the device has one. If it has several, the page takes the best one
+(Premium or Enhanced before the standard one), so the accent is as good as the voices installed on the device.
+Without a Swedish voice the page is silent apart from a few synthesised kitchen sounds.
 
 The Swedish words and phrases were written by the model. No Swedish speaker has checked them.
 
