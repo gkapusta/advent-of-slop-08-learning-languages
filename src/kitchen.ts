@@ -232,8 +232,11 @@ function card(c: C, s: Scene): void {
   words.forEach((w, i) => {
     c.fillText(w, -2, -28 + i * 21 - (words.length - 1) * 8);
   });
-  c.fillStyle = '#8a7660';
-  c.font = 'italic 12.5px Georgia, serif';
+  // The English name, as large as the card allows.
+  c.fillStyle = '#5a4a3c';
+  c.font = 'italic 16px Georgia, serif';
+  const size = Math.min(16, (16 * 120) / c.measureText(k.gloss).width);
+  c.font = `italic ${size}px Georgia, serif`;
   c.fillText(k.gloss, -2, 10 + (words.length - 1) * 8);
   for (let i = 0; i < 3; i++) {
     const x = -2 + (i - 1) * 39;
