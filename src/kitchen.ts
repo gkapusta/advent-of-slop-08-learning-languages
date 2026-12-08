@@ -346,36 +346,68 @@ function moose(c: C, s: Scene): void {
   oval(c, 19, -190, 7, 10, -0.3);
   c.fill();
 
-  // Mouth.
+  // Mouth, mostly under the moustache.
   if (s.talk > 0.05) {
-    oval(c, 0, -156, 17, 4 + s.talk * 11);
+    oval(c, 0, -147, 15, 3 + s.talk * 8);
     paint(c, '#6a1f1f', 2.5);
   } else if (s.mood === 'oops') {
-    oval(c, 0, -156, 8, 9);
+    oval(c, 0, -146, 7, 7);
     paint(c, '#6a1f1f', 2.5);
   } else {
-    const d = s.mood === 'happy' ? 14 : 6;
+    const d = s.mood === 'happy' ? 8 : 3;
     c.beginPath();
-    c.moveTo(-20, -162);
-    c.quadraticCurveTo(0, -162 + d * 2, 20, -162);
+    c.moveTo(-18, -150);
+    c.quadraticCurveTo(0, -150 + d * 2, 18, -150);
     ink(c, 3);
   }
+  const wig = s.talk > 0.05 ? Math.sin(s.t * 19) * 0.05 : 0;
+  for (const side of [-1, 1]) {
+    c.save();
+    c.translate(0, -172);
+    c.scale(side, 1);
+    c.rotate(wig);
+    c.beginPath();
+    c.moveTo(-2, -6);
+    c.bezierCurveTo(16, -14, 40, -10, 54, 8);
+    c.quadraticCurveTo(50, 24, 40, 15);
+    c.quadraticCurveTo(34, 26, 26, 16);
+    c.quadraticCurveTo(18, 26, 12, 15);
+    c.quadraticCurveTo(4, 22, -2, 10);
+    c.closePath();
+    paint(c, '#c9782c');
+    line(c, [10, -2, 16, 8], '#8f4f17', 2);
+    line(c, [24, -1, 30, 9], '#8f4f17', 2);
+    line(c, [38, 3, 42, 10], '#8f4f17', 2);
+    c.restore();
+  }
 
-  // Eyes.
+  // Eyes, under heavy brows. The brows go up when he is surprised or looking for something.
+  const lift = s.mood === 'oops' ? 13 : Math.min(1, Math.hypot(s.lookX, s.lookY)) * 9;
   for (const side of [-1, 1]) {
     const ex = side * 22;
     if (s.mood === 'happy') {
       c.beginPath();
-      c.arc(ex, -232, 10, Math.PI * 1.1, Math.PI * 1.9);
+      c.arc(ex, -230, 10, Math.PI * 1.1, Math.PI * 1.9);
       ink(c, 3.5);
     } else {
       const big = s.mood === 'oops' ? 13 : 11;
       oval(c, ex, -236, big, big);
       paint(c, '#ffffff', 2.5);
-      dot(c, ex + s.lookX * 5, -236 + s.lookY * 5, s.mood === 'oops' ? 3.2 : 5, INK);
+      dot(c, ex + s.lookX * 5, -234 + s.lookY * 4, s.mood === 'oops' ? 3.2 : 5, INK);
     }
-    const lift = s.mood === 'oops' ? 9 : 0;
-    line(c, [ex - 11, -253 - lift + side * lift * 0.3, ex + 11, -253 - lift - side * lift * 0.3], '#4a2c18', 5);
+    c.save();
+    c.translate(ex + side * 2, -247 - lift);
+    c.rotate(side * (s.mood === 'oops' ? -0.25 : 0.12));
+    c.beginPath();
+    c.moveTo(-18, 2);
+    c.quadraticCurveTo(-12, -12, 0, -9);
+    c.quadraticCurveTo(14, -12, 19, 1);
+    c.quadraticCurveTo(13, 10, 7, 5);
+    c.quadraticCurveTo(1, 11, -5, 5);
+    c.quadraticCurveTo(-12, 10, -18, 2);
+    c.closePath();
+    paint(c, '#c9782c', 2.5);
+    c.restore();
   }
 
   // Toque.
