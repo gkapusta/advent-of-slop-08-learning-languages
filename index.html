@@ -3,11 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>Ge mig sill!</title>
+    <meta
+      name="description"
+      content="Learn Swedish kitchen words from Älgot, a moose who cooks the Christmas table. He asks in Swedish, you hand him the ingredient. He cooks whatever he gets, and Swedish has a word for it."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Ge mig sill!" />
+    <meta
+      property="og:description"
+      content="Learn Swedish kitchen words from Älgot, a moose who cooks the Christmas table. He asks in Swedish, you hand him the ingredient. He cooks whatever he gets, and Swedish has a word for it."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -16,7 +22,25 @@
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
+    <advent-badge day="8" name="Learning languages"></advent-badge>
+    <main id="app">
+      <div id="stage">
+        <canvas
+          id="kitchen"
+          role="img"
+          aria-label="A Swedish kitchen. Älgot, a moose in a chef's hat, stirs a pot."
+        ></canvas>
+        <h1 lang="sv">Ge mig sill!</h1>
+        <button id="bubble" type="button" title="Hear it again">
+          <span id="sv" lang="sv" aria-live="polite"></span>
+          <span id="en"></span>
+        </button>
+      </div>
+      <div id="counter" hidden></div>
+      <div id="panel" hidden></div>
+      <div id="tools">
+        <button id="sound" type="button" aria-pressed="true">Sound: on</button>
+      </div>
+    </main>
   </body>
 </html>

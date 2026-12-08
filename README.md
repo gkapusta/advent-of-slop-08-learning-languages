@@ -1,32 +1,64 @@
-# My Advent of AI Slop entry
+# Ge mig sill!
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 8 of [Advent of AI Slop](https://advent-of-slop.quesma.com): "Learning languages".
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Live: https://gkapusta.github.io/advent-of-slop-08-learning-languages/
 
-## Publishing
+![Älgot the moose has made ice cream meatballs](public/preview.png)
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+Swedish kitchen words, taught by Älgot, a moose who cooks the julbord (the Christmas table). The title means "Give
+me herring!".
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+Älgot asks for an ingredient in Swedish. Eight things are on the counter, with no names on them. Hand him one.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+- Right: it goes in the pot, and its name and meaning appear on the counter.
+- Wrong: he tells you what you handed him ("Nej, det är glass!"), shows which one he meant, and cooks it anyway.
 
-## More
+Swedish glues words together, so every mistake has a proper name. Meatballs with ice cream in them are
+`glassköttbullar`. Jansson's temptation with a banana is `Janssons bananfrestelse`. After six dishes the table is
+served and the page lists the words that went right and the ones to practise. The next round starts with dishes
+that need those words.
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+Small things: if you wait, Älgot looks at what he wants, and a bit later it wobbles. Click the speech bubble to
+hear the line again. Click a word at the end to hear it.
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## What it teaches
+
+24 food words, 8 dish names, and about 20 short phrases of kitchen Swedish ("Ge mig …!", "Jag behöver …!",
+"Bra!", "Äsch, det duger."). It also shows how compounds are built: the linking forms (`saffran` becomes
+`saffrans-`, `skinka` becomes `skink-`, `grädde` becomes `grädd-`) and the rule that three of the same letter are
+never written in a row (`glass` + `senapssill` = `glassenapssill`).
+
+## Sources
+
+No external data, pictures, sounds or fonts. The drawings are code on a canvas. The voice is the Swedish
+text-to-speech voice of the browser, if the device has one. Without one the page is silent apart from a few
+synthesised kitchen sounds.
+
+The Swedish words and phrases were written by the model. No Swedish speaker has checked them.
+
+## How it was made
+
+- Model: Claude Fable 5.2.
+- Agent: Claude Code.
+- Tokens used: not recorded.
+
+The task of the day asked for a playful app for teaching a language. The agent proposed the cook, the "he cooks
+it anyway" rule and the compound names, wrote the vocabulary, the drawings and the code in one session, and tested
+full rounds in headless Chrome at desktop and phone sizes.
+
+## Development
+
+Vite and TypeScript, no runtime dependencies.
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:5173/
 pnpm build
 ```
+
+For testing: `?fast=6` speeds up the pauses, `?dishes=2` shortens a round.
+
+The words are in `src/words.ts`, the ingredient drawings in `src/items.ts`, the dishes in `src/dishes.ts`, the
+kitchen and the moose in `src/kitchen.ts`, the round in `src/main.ts`. Every push to `main` publishes the page on
+GitHub Pages. Details for agents: [AGENTS.md](AGENTS.md).
